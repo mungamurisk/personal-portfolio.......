@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Blog Platform</title>
+</head>
+<body>
+    <h1>Blog Posts</h1>
+
+    <input type="text" id="title" placeholder="Post Title">
+    <textarea id="content" placeholder="Write your post"></textarea>
+    <button onclick="addPost()">Add Post</button>
+
+    <div id="posts"></div>
+
+    <script>
+        let posts = [];
+
+        function addPost() {
+            let title = document.getElementById("title").value;
+            let content = document.getElementById("content").value;
+
+            posts.push({ title, content });
+            displayPosts();
+        }
+
+        function displayPosts() {
+            let output = "";
+            posts.forEach(post => {
+                output += `<h3>${post.title}</h3>
+                           <p>${post.content}</p><hr>`;
+            });
+            document.getElementById("posts").innerHTML = output;
+        }
+    </script>
+</body>
+</html>
